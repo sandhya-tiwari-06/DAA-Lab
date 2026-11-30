@@ -1,0 +1,4 @@
+The GCD of 12 and 18 is 6
+The GCD of 100 and 25 is 25
+The GCD of 7 and 3 is 1
+The GCD of 81 and 27 is 27

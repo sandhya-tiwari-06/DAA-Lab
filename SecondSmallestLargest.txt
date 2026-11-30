@@ -1,0 +1,51 @@
+import java.io.*;
+
+public class SecondSmallestLargest {
+    public static void main(String[] args) {
+        try (BufferedReader br = new BufferedReader(new FileReader("input.txt"))) {
+            int n = Integer.parseInt(br.readLine().trim());
+            String[] parts = br.readLine().trim().split("\\s+");
+            if (parts.length != n) {
+                System.out.println("Number of elements doesn't match specified size.");
+                return;
+            }
+
+            int smallest = Integer.MAX_VALUE, secondSmallest = Integer.MAX_VALUE;
+            int largest = Integer.MIN_VALUE, secondLargest = Integer.MIN_VALUE;
+
+            for (int i = 0; i < n; i++) {
+                int num = Integer.parseInt(parts[i]);
+
+                // Update smallest and second smallest
+                if (num < smallest) {
+                    secondSmallest = smallest;
+                    smallest = num;
+                } else if (num > smallest && num < secondSmallest) {
+                    secondSmallest = num;
+                }
+
+                // Update largest and second largest
+                if (num > largest) {
+                    secondLargest = largest;
+                    largest = num;
+                } else if (num < largest && num > secondLargest) {
+                    secondLargest = num;
+                }
+            }
+
+            if (secondSmallest == Integer.MAX_VALUE || secondLargest == Integer.MIN_VALUE) {
+                System.out.println("Not enough unique elements.");
+            } else {
+                System.out.println("Second Smallest: " + secondSmallest);
+                System.out.println("Second Largest: " + secondLargest);
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found.");
+        } catch (IOException e) {
+            System.out.println("Error reading the file.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input format.");
+        }
+    }
+}
